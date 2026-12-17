@@ -8,37 +8,98 @@
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;font-family:system-ui,sans-serif}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 57%,#23301e 0%,#111710 55%,#0b100b 100%);color:#eff7eb}
-main{width:100%;display:grid;justify-items:center;gap:clamp(28px,6vh,52px);text-align:center}
-.balance{display:grid;gap:6px;max-width:100%}
-label{color:#b6c3b0;font-size:12px;letter-spacing:.23em;text-transform:uppercase}
-output{font-variant-numeric:tabular-nums;font-weight:750;font-size:clamp(36px,10vw,76px);line-height:1.04;letter-spacing:-.06em;overflow-wrap:anywhere}
-button{width:min(230px,65vw,44svh);aspect-ratio:1;border:1px solid #e8ffb4;border-radius:50%;background:radial-gradient(circle at 35% 20%,#efffc9,#c4f575 48%,#99d646);color:#182611;font:800 clamp(16px,5vw,25px)/1.1 system-ui,sans-serif;letter-spacing:.09em;cursor:pointer;touch-action:manipulation;user-select:none;box-shadow:0 12px 0 #518327,0 20px 50px #88cf3b38,inset 0 2px 6px #ffffff90;transition:transform 100ms,box-shadow 100ms}
-button:active{transform:translateY(8px) scale(.98);box-shadow:0 4px 0 #518327,0 10px 24px #88cf3b32}
-button:focus-visible{outline:2px solid #fff;outline-offset:7px}
-@media(prefers-reduced-motion:reduce){button{transition:none}}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at 50% 62%,#292f39 0%,#151821 56%,#0f1117 100%);color:#fff7e6}
+main{width:100%;display:grid;justify-items:center;gap:14px;text-align:center}
+.balance{display:grid;gap:5px;max-width:100%}
+label{color:#d0bb92;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+output{font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(34px,10vw,68px);line-height:1.04;letter-spacing:-.05em;overflow-wrap:anywhere}
+button{position:relative;display:grid;justify-items:center;gap:8px;width:min(330px,90vw);border:0;border-radius:22px;background:transparent;color:inherit;padding:0 6px 12px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+button[aria-disabled=true]{cursor:default}
+button:focus-visible{outline:2px solid #ffd585;outline-offset:3px}
+svg{display:block;width:100%;height:auto;max-height:58svh;overflow:visible}
+.name{font-size:clamp(17px,5vw,25px);font-weight:850;letter-spacing:.08em}
+.hint{font:500 14px/1.2 system-ui,sans-serif;color:#d0bb92}
+.gain{position:absolute;right:3%;top:12%;color:#ffe49e;font:900 24px/1 system-ui,sans-serif;opacity:0;pointer-events:none}
+#forearm,#head{transform-box:view-box}
+#forearm{transform-origin:211px 211px}
+#head{transform-origin:158px 173px}
+.sip #forearm{animation:raise 760ms both}
+.sip #head{animation:tilt 760ms both}
+.sip .liquid{animation:empty 760ms both}
+.sip .gain{animation:gain 760ms both}
+@keyframes raise{0%,100%{transform:rotate(0)}35%,58%{transform:rotate(-86deg)}}
+@keyframes tilt{0%,24%,100%{transform:rotate(0)}40%,58%{transform:rotate(-10deg)}}
+@keyframes empty{0%,36%,100%{opacity:1}55%,83%{opacity:0}}
+@keyframes gain{0%,45%{opacity:0;transform:translateY(4px)}59%,78%{opacity:1}100%{opacity:0;transform:translateY(-28px)}}
+@media(prefers-reduced-motion:reduce){.sip #forearm,.sip #head,.sip .liquid,.sip .gain{animation:none}.sip #forearm{transform:rotate(-86deg)}.sip #head{transform:rotate(-10deg)}.sip .liquid{opacity:0}.sip .gain{opacity:1}}
 </style>
 </head>
 <body>
 <main>
-<div class="balance"><label for="balance">Баланс</label><output id="balance" aria-live="polite">0 ₽</output></div>
-<button id="tap" type="button" aria-label="Роберт тап: добавить 10 рублей">РОБЕРТ<br>ТАП</button>
+<div class="balance"><label for="balance">Игровой баланс</label><output id="balance" aria-live="polite">0 ₽</output></div>
+<button id="tap" type="button" aria-label="Роберт: выпить стопку за 10 игровых рублей" aria-disabled="false">
+<svg viewBox="0 0 320 292" aria-hidden="true" focusable="false">
+<defs><linearGradient id="hood" x2="0" y2="1"><stop stop-color="#657661"/><stop offset="1" stop-color="#3b5048"/></linearGradient><radialGradient id="halo"><stop stop-color="#d89c53" stop-opacity=".24"/><stop offset="1" stop-color="#d89c53" stop-opacity="0"/></radialGradient></defs>
+<circle cx="158" cy="147" r="143" fill="url(#halo)"/>
+<circle cx="158" cy="147" r="107" fill="none" stroke="#dac49d" stroke-opacity=".14"/>
+<ellipse cx="153" cy="269" rx="113" ry="12" fill="#080a0f" opacity=".55"/>
+<g stroke="#171a20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M75 263 80 220Q87 196 119 188L136 183H179L202 189Q224 196 233 222L242 263Z" fill="url(#hood)"/>
+<path d="M128 183 130 161 181 160 185 183Q169 206 151 204Z" fill="#c78763"/>
+<path d="M104 201Q113 184 128 181Q141 203 155 206Q174 200 185 182Q201 187 207 201L165 225H142Z" fill="#758477"/>
+<path d="M142 220V244M174 219V239M110 245 105 263" fill="none" stroke="#293b34" stroke-width="4"/>
+<g id="head">
+<path d="M107 106Q90 98 92 116Q94 137 109 137M196 105Q214 99 211 116Q210 131 197 135" fill="#c78763"/>
+<path d="M107 94Q112 65 153 67Q197 69 199 106L196 144Q193 167 167 175Q145 182 124 163Q106 148 105 120Z" fill="#df9e76"/>
+<path d="M103 112Q92 90 108 74Q112 56 135 54Q165 43 190 62Q208 75 207 103L198 118 194 94Q184 89 179 82Q157 99 122 90L109 115Z" fill="#283036"/>
+<path d="M122 77Q147 63 178 69" fill="none" stroke="#4a5353" stroke-width="3"/>
+<path d="M125 110Q133 106 141 109M166 109Q176 106 182 111" fill="none" stroke-width="4"/>
+<path d="M153 115 148 132 157 135" fill="none" stroke="#a6604b" stroke-width="3"/>
+<path d="M124 145Q146 160 191 144Q187 166 166 174Q140 178 124 155Z" fill="#935b4f" stroke="none" opacity=".52"/>
+<path d="M148 150Q165 155 178 147" fill="none" stroke-width="3"/>
+<path d="M136 120h1M175 121h1" fill="none" stroke-width="6"/>
+</g>
+<g id="forearm">
+<path d="M201 199 244 189 252 208 221 231Q205 239 197 225Q192 214 201 199Z" fill="#5c6e60"/>
+<path d="M243 192Q241 183 247 177L255 174 273 184 272 198Q262 210 250 207Z" fill="#df9e76"/>
+<path d="M248 163H277L273 186Q263 192 253 186Z" fill="#c8e1de" stroke-width="3"/>
+<path class="liquid" d="M252 172H274L271 184Q263 188 255 184Z" fill="#e1a74e" stroke="none"/>
+<path d="M249 163H276" stroke="#f4fffc" stroke-width="3"/>
+</g>
+</g>
+</svg>
+<span class="name">РОБЕРТ ТАП</span>
+<span class="hint">Нажми на Роберта</span>
+<span class="gain" aria-hidden="true">+10 ₽</span>
+</button>
 </main>
 <script>
 const key = 'robert-tap.balance.v1';
 const output = document.getElementById('balance');
+const tap = document.getElementById('tap');
 const format = new Intl.NumberFormat('ru-RU');
 let balance = 0n;
+let busy = false;
 try {
   const saved = localStorage.getItem(key);
   if (saved && /^\d+$/.test(saved)) balance = BigInt(saved);
 } catch {}
 function render() { output.textContent = format.format(balance) + '\u00A0₽'; }
 render();
-document.getElementById('tap').addEventListener('click', () => {
+tap.addEventListener('click', () => {
+  if (busy) return;
+  busy = true;
+  tap.classList.add('sip');
+  tap.setAttribute('aria-disabled', 'true');
   balance += 10n;
   try { localStorage.setItem(key, balance.toString()); } catch {}
   render();
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => {
+    tap.classList.remove('sip');
+    tap.setAttribute('aria-disabled', 'false');
+    busy = false;
+  }, reduced ? 240 : 780);
 });
 </script>
 </body>
