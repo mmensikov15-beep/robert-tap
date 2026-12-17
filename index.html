@@ -32,11 +32,37 @@ svg{display:block;width:100%;height:auto;max-height:58svh;overflow:visible}
 @keyframes empty{0%,36%,100%{opacity:1}55%,83%{opacity:0}}
 @keyframes gain{0%,45%{opacity:0;transform:translateY(4px)}59%,78%{opacity:1}100%{opacity:0;transform:translateY(-28px)}}
 @media(prefers-reduced-motion:reduce){.sip #forearm,.sip #head,.sip .liquid,.sip .gain{animation:none}.sip #forearm{transform:rotate(-86deg)}.sip #head{transform:rotate(-10deg)}.sip .liquid{opacity:0}.sip .gain{opacity:1}}
+
+[hidden]{display:none!important}
+main{max-width:440px;touch-action:pan-y}
+.stage{display:grid;justify-items:center;min-height:0;width:100%}
+.tabs{display:flex;gap:6px;border:1px solid #ffffff20;background:#0d1017;border-radius:28px;padding:4px}
+.tabs button,.wallet,dialog button{display:inline-flex;align-items:center;justify-content:center;width:auto;border-radius:24px;padding:9px 16px;font:700 15px system-ui;color:#e3ddcf;min-height:42px}
+.tabs button[aria-pressed=true]{color:#13171f;background:#ffe2a6}
+.wallet,dialog button{border:1px solid #ffd58565;background:#ffffff08}
+.hold{touch-action:none;-webkit-touch-callout:none}
+.meter{height:7px;width:min(180px,64%);border-radius:8px;overflow:hidden;background:#ffffff22}
+.meter i{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:#8ce4d9}
+.washing .meter i{transform:scaleX(1);transition:transform 3000ms linear}
+.clean .meter i{transform:scaleX(1);background:#d9ffa6}
+.bubbles,.shine{opacity:0}
+.washing .bubbles,.clean .shine{opacity:1}
+.washing .sponge{animation:scrub 420ms ease-in-out infinite alternate}
+@keyframes scrub{to{transform:translate(-29px,8px) rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){.washing .sponge{animation:none}}
+dialog{width:min(360px,calc(100% - 32px));background:#20252e;border:1px solid #ffffff28;border-radius:22px;color:#fff7e6;padding:24px;text-align:left}
+dialog::backdrop{background:#070910bb}
+dialog h2{margin:0 0 10px}
+dialog p{line-height:1.5;color:#e0d9ce}
+button svg{max-height:min(50svh,310px)}
+
 </style>
 </head>
 <body>
-<main>
+<main id="arena">
 <div class="balance"><label for="balance">Игровой баланс</label><output id="balance" aria-live="polite">0 ₽</output></div>
+<nav class="tabs" aria-label="Режим игры"><button type="button" id="modeRobert" aria-pressed="true">Роберт</button><button type="button" id="modeLydia" aria-pressed="false">Лидия</button></nav>
+<section class="stage" aria-label="Игровая сцена">
 <button id="tap" type="button" aria-label="Роберт: выпить стопку за 10 игровых рублей" aria-disabled="false">
 <svg viewBox="0 0 320 292" aria-hidden="true" focusable="false">
 <defs><linearGradient id="hood" x2="0" y2="1"><stop stop-color="#657661"/><stop offset="1" stop-color="#3b5048"/></linearGradient><radialGradient id="halo"><stop stop-color="#d89c53" stop-opacity=".24"/><stop offset="1" stop-color="#d89c53" stop-opacity="0"/></radialGradient></defs>
@@ -68,38 +94,157 @@ svg{display:block;width:100%;height:auto;max-height:58svh;overflow:visible}
 </g>
 </g>
 </svg>
-<span class="name">РОБЕРТ ТАП</span>
+<span class="name">РОБЕРТ</span>
 <span class="hint">Нажми на Роберта</span>
 <span class="gain" aria-hidden="true">+10 ₽</span>
 </button>
+
+<button id="wash" class="hold" type="button" aria-label="Лидия: удерживай три секунды, чтобы помыть тарелку" hidden>
+<svg viewBox="0 0 320 292" aria-hidden="true" focusable="false">
+<circle cx="158" cy="147" r="115" fill="#66dad7" opacity=".10"/>
+<circle cx="158" cy="147" r="104" fill="none" stroke="#90e4d7" opacity=".25"/>
+<ellipse cx="157" cy="270" rx="119" ry="12" fill="#080a0f" opacity=".58"/>
+<g stroke="#18212b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M108 152Q87 117 101 81Q116 43 159 47Q207 48 216 85Q225 128 206 166L185 202 103 181Z" fill="#493238"/>
+<path d="M74 263 82 206Q91 180 128 168H185Q225 181 234 204L245 263Z" fill="#7cb4a8"/>
+<path d="M136 167V145H176V170Q160 191 136 167Z" fill="#cc8c6f"/>
+<path d="M114 94Q136 96 151 75Q169 93 198 98L194 130Q190 158 162 169Q129 168 117 141Z" fill="#efb18f"/>
+<path d="M101 93Q114 61 144 62M176 66Q200 73 209 95" stroke="#825b55" fill="none" stroke-width="4"/>
+<path d="M133 114h1M179 114h1" stroke-width="7"/>
+<path d="M148 140q11 7 23-1" fill="none" stroke-width="3"/>
+<path d="M143 125l9 3" fill="none" stroke="#ae6b59" stroke-width="3"/>
+<path d="M117 176L125 209H189L196 176 215 190 210 263H109L103 191Z" fill="#efe9d4"/>
+<path d="M119 202Q102 212 99 230L118 242 142 224 143 207Z" fill="#efb18f"/>
+<ellipse cx="166" cy="217" rx="51" ry="36" transform="rotate(-12 166 217)" fill="#e9fbfb" stroke="#335563"/>
+<ellipse cx="166" cy="217" rx="34" ry="22" transform="rotate(-12 166 217)" fill="#bcdfe8" stroke="#83becb" stroke-width="3"/>
+<g class="sponge">
+<path d="M228 198 205 191 186 202 190 219 205 225 228 219Z" fill="#efb18f"/>
+<rect x="176" y="200" width="31" height="16" rx="6" transform="rotate(-13 192 208)" fill="#ffc961" stroke="#ad712f" stroke-width="3"/>
+</g></g>
+<g class="bubbles" fill="#d2fff9"><circle cx="142" cy="195" r="7"/><circle cx="174" cy="184" r="9"/><circle cx="193" cy="171" r="5"/><circle cx="152" cy="217" r="6"/></g>
+<path class="shine" d="M215 155l4 14 14 4-14 4-4 14-4-14-14-4 14-4Z" fill="#fff3a7"/>
+</svg>
+<span class="name">ЛИДИЯ</span>
+<span class="hint" id="washHint">Удерживай 3 секунды · +20 ₽</span>
+<span class="meter" aria-hidden="true"><i></i></span>
+</button>
+</section>
+<button type="button" id="withdraw" class="wallet">Вывод</button>
 </main>
+<dialog id="payout" aria-labelledby="payoutTitle">
+<h2 id="payoutTitle">Игровой баланс</h2>
+<p>Это игровые рубли. Их нельзя обменять на реальные деньги или вывести. Ничего пополнять не нужно.</p>
+<form method="dialog"><button type="submit">Понятно</button></form>
+</dialog>
 <script>
 const key = 'robert-tap.balance.v1';
-const output = document.getElementById('balance');
+const balanceNode = document.getElementById('balance');
+const arena = document.getElementById('arena');
 const tap = document.getElementById('tap');
+const wash = document.getElementById('wash');
+const washHint = document.getElementById('washHint');
+const robertMode = document.getElementById('modeRobert');
+const lydiaMode = document.getElementById('modeLydia');
+const withdraw = document.getElementById('withdraw');
+const payout = document.getElementById('payout');
 const format = new Intl.NumberFormat('ru-RU');
-let balance = 0n;
-let busy = false;
+const defaultHint = 'Удерживай 3 секунды · +20 ₽';
+let balance = 0n, busy = false, mode = 0, hold = null, swipe = null, suppressUntil = 0, doneNotice = 0;
 try {
   const saved = localStorage.getItem(key);
   if (saved && /^\d+$/.test(saved)) balance = BigInt(saved);
 } catch {}
-function render() { output.textContent = format.format(balance) + '\u00A0₽'; }
-render();
-tap.addEventListener('click', () => {
-  if (busy) return;
-  busy = true;
-  tap.classList.add('sip');
-  tap.setAttribute('aria-disabled', 'true');
-  balance += 10n;
+function render() { balanceNode.textContent = format.format(balance) + '\u00A0₽'; }
+function add(amount) {
+  balance += BigInt(amount);
   try { localStorage.setItem(key, balance.toString()); } catch {}
   render();
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+render();
+function resetWash() {
+  if (hold) clearTimeout(hold.timer);
+  clearTimeout(doneNotice);
+  hold = null;
+  wash.classList.remove('washing','clean');
+  washHint.textContent = defaultHint;
+}
+function setMode(n) {
+  resetWash();
+  mode = n;
+  tap.hidden = n !== 0;
+  wash.hidden = n !== 1;
+  robertMode.setAttribute('aria-pressed',String(n === 0));
+  lydiaMode.setAttribute('aria-pressed',String(n === 1));
+}
+robertMode.addEventListener('click',() => setMode(0));
+lydiaMode.addEventListener('click',() => setMode(1));
+tap.addEventListener('click', () => {
+  if (busy || performance.now() < suppressUntil) return;
+  busy = true;
+  tap.classList.add('sip');
+  tap.setAttribute('aria-disabled','true');
+  add(10);
   setTimeout(() => {
     tap.classList.remove('sip');
-    tap.setAttribute('aria-disabled', 'false');
+    tap.setAttribute('aria-disabled','false');
     busy = false;
-  }, reduced ? 240 : 780);
+  }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 240 : 780);
+});
+function startWash(id,x,y) {
+  if (hold || mode !== 1 || payout.open) return;
+  resetWash();
+  hold = {id,x,y,done:false,timer:null};
+  wash.classList.add('washing');
+  washHint.textContent = 'Моем тарелку…';
+  hold.timer = setTimeout(() => {
+    if (!hold || mode !== 1) return;
+    hold.done = true;
+    wash.classList.remove('washing');
+    wash.classList.add('clean');
+    washHint.textContent = 'Тарелка чистая! +20 ₽';
+    add(20);
+  },3000);
+}
+function releaseWash(id) {
+  if (!hold || hold.id !== id) return;
+  if (!hold.done) return resetWash();
+  hold = null;
+  doneNotice = setTimeout(resetWash,800);
+}
+wash.addEventListener('pointerdown', e => {
+  if (!e.isPrimary || e.button !== 0) return;
+  try { wash.setPointerCapture(e.pointerId); } catch {}
+  startWash(e.pointerId,e.clientX,e.clientY);
+});
+wash.addEventListener('pointermove', e => {
+  if (hold?.id === e.pointerId && !hold.done && Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>23) resetWash();
+});
+for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+  wash.addEventListener(event,e=>releaseWash(e.pointerId));
+}
+const isHoldKey = e => e.key === ' ' || e.key === 'Enter';
+wash.addEventListener('keydown',e=>{if(isHoldKey(e)){e.preventDefault();if(!e.repeat) startWash('key',0,0);}});
+wash.addEventListener('keyup',e=>{if(isHoldKey(e)){e.preventDefault();releaseWash('key');}});
+wash.addEventListener('blur',resetWash);
+wash.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('blur',resetWash);
+document.addEventListener('visibilitychange',()=>{if(document.hidden) resetWash();});
+arena.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch' && e.isPrimary && !e.target.closest('.tabs,.wallet')) swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+arena.addEventListener('pointercancel',e=>{if(swipe?.id===e.pointerId) swipe=null;});
+arena.addEventListener('pointerup',e=>{
+  if(swipe?.id!==e.pointerId) return;
+  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+  swipe=null;
+  if(Math.abs(dx)>=42 && Math.abs(dx)>Math.abs(dy)*1.25){
+    suppressUntil=performance.now()+400;
+    setMode(dx<0 ? 1 : 0);
+  }
+},true);
+withdraw.addEventListener('click',()=>{
+  resetWash();
+  if (!payout.open) payout.showModal();
 });
 </script>
 </body>
