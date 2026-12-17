@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роберт тап</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:system-ui,sans-serif}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 57%,#23301e 0%,#111710 55%,#0b100b 100%);color:#eff7eb}
+main{width:100%;display:grid;justify-items:center;gap:clamp(28px,6vh,52px);text-align:center}
+.balance{display:grid;gap:6px;max-width:100%}
+label{color:#b6c3b0;font-size:12px;letter-spacing:.23em;text-transform:uppercase}
+output{font-variant-numeric:tabular-nums;font-weight:750;font-size:clamp(36px,10vw,76px);line-height:1.04;letter-spacing:-.06em;overflow-wrap:anywhere}
+button{width:min(230px,65vw,44svh);aspect-ratio:1;border:1px solid #e8ffb4;border-radius:50%;background:radial-gradient(circle at 35% 20%,#efffc9,#c4f575 48%,#99d646);color:#182611;font:800 clamp(16px,5vw,25px)/1.1 system-ui,sans-serif;letter-spacing:.09em;cursor:pointer;touch-action:manipulation;user-select:none;box-shadow:0 12px 0 #518327,0 20px 50px #88cf3b38,inset 0 2px 6px #ffffff90;transition:transform 100ms,box-shadow 100ms}
+button:active{transform:translateY(8px) scale(.98);box-shadow:0 4px 0 #518327,0 10px 24px #88cf3b32}
+button:focus-visible{outline:2px solid #fff;outline-offset:7px}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="balance"><label for="balance">Баланс</label><output id="balance" aria-live="polite">0 ₽</output></div>
+<button id="tap" type="button" aria-label="Роберт тап: добавить 10 рублей">РОБЕРТ<br>ТАП</button>
+</main>
+<script>
+const key = 'robert-tap.balance.v1';
+const output = document.getElementById('balance');
+const format = new Intl.NumberFormat('ru-RU');
+let balance = 0n;
+try {
+  const saved = localStorage.getItem(key);
+  if (saved && /^\d+$/.test(saved)) balance = BigInt(saved);
+} catch {}
+function render() { output.textContent = format.format(balance) + '\u00A0₽'; }
+render();
+document.getElementById('tap').addEventListener('click', () => {
+  balance += 10n;
+  try { localStorage.setItem(key, balance.toString()); } catch {}
+  render();
+});
+</script>
+</body>
+</html>
